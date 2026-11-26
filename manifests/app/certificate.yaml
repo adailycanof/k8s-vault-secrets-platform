@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: demo-app-tls
+  namespace: demo
+spec:
+  secretName: demo-app-tls
+  duration: 24h      # short-lived: a leaked key is only useful for a day
+  renewBefore: 8h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always # new key on every renewal
+  dnsNames:
+    - demo-app.demo.svc
+    - demo-app.demo.svc.cluster.local
+  usages:
+    - server auth
+    - digital signature
+  issuerRef:
+    name: vault
+    kind: Issuer

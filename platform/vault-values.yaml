@@ -1,0 +1,46 @@
+# Single-node Raft, the same storage backend as production HA (just replicas: 1).
+global:
+  tlsDisable: true # lab only: see README "Production hardening"
+
+injector:
+  enabled: false # secrets reach pods through External Secrets, not the sidecar injector
+
+server:
+  image:
+    tag: "2.0.4"
+  authDelegator:
+    enabled: true # lets Vault call TokenReview for the Kubernetes auth method
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+  dataStorage:
+    enabled: true
+    size: 1Gi
+  auditStorage:
+    enabled: false # audit device writes to stdout, where the log shipper picks it up
+  ha:
+    enabled: true
+    replicas: 1
+    raft:
+      enabled: true
+      config: |
+        ui = false
+        disable_mlock = true
+
+        listener "tcp" {
+          address         = "[::]:8200"
+          cluster_address = "[::]:8201"
+          tls_disable     = 1
+        }
+
+        storage "raft" {
+          path = "/vault/data"
+        }
+
+        service_registration "kubernetes" {}
+
+  networkPolicy:
+    enabled: false # managed in manifests/vault-netpol.yaml so it is reviewed with the rest

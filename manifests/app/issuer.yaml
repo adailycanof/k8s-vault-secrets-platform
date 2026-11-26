@@ -1,0 +1,18 @@
+# cert-manager signs certificates through Vault's intermediate CA.
+# The token cert-manager presents has audience "vault://demo/vault", and the
+# Vault role only accepts that audience, so the role is bound to this Issuer.
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: vault
+  namespace: demo
+spec:
+  vault:
+    server: http://vault.vault.svc:8200
+    path: pki_int/sign/demo-app
+    auth:
+      kubernetes:
+        role: cert-manager-demo
+        mountPath: /v1/auth/kubernetes
+        serviceAccountRef:
+          name: vault-issuer

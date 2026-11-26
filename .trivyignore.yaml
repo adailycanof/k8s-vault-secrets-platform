@@ -1,0 +1,10 @@
+# Every exception needs a reason and an expiry date. Expired entries stop
+# matching, so the finding fails CI again and gets reviewed.
+misconfigurations:
+  - id: KSV-0125
+    statement: >-
+      Trivy's built-in trusted-registry list is generic. This repo enforces its
+      own allow-list (public.ecr.aws, quay.io, ghcr.io) plus digest pinning at
+      admission time with manifests/policy/trusted-images.yaml, and scripts/verify.sh
+      proves that untrusted and tag-only images are rejected.
+    expired_at: 2027-06-30

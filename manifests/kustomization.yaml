@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - policy/trusted-images.yaml
+  - vault-netpol.yaml
+  - app/namespace.yaml
+  - app/serviceaccounts.yaml
+  - app/networkpolicy.yaml
+  - app/secretstore.yaml
+  - app/externalsecret.yaml
+  - app/issuer.yaml
+  - app/certificate.yaml
+  - app/configmap.yaml
+  - app/deployment.yaml
+  - app/service.yaml
