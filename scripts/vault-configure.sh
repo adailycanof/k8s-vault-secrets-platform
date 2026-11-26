@@ -67,7 +67,7 @@ fi
 v write pki_int/roles/demo-app \
   allowed_domains="demo.svc,demo.svc.cluster.local" \
   allow_subdomains=true allow_bare_domains=false allow_localhost=false \
-  allow_ip_sans=false enforce_hostnames=true \
+  allow_ip_sans=false enforce_hostnames=true require_cn=false \
   server_flag=true client_flag=false \
   key_type=ec key_bits=256 max_ttl=72h >/dev/null
 ok "intermediate CA + role demo-app (*.demo.svc only, max 72h, EC P-256)"
